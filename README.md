@@ -4,8 +4,9 @@
 
 There exists a triangle-free graph on the vertex set {1, …, 129} with
 **no independent set of the form FS(a,b,c)** — the 7 nonempty subset sums
-of three distinct positive integers a<b<c, all subset sums distinct and
-≤129. The explicit graph (1348 edges) is in `witness_n129.json`.
+of three distinct positive integers a<b<c, **with all seven subset sums
+required to be distinct** (the convention used throughout this package)
+and ≤129. The explicit graph (1348 edges) is in `witness_n129.json`.
 
 Consequently, if N(3) denotes the least n such that every triangle-free
 graph on {1,…,n} contains an independent FS(a,b,c), then
@@ -61,3 +62,14 @@ Independent verification (second implementation, pure stdlib, no solver):
 Prepared with AI assistance (Muse (Meta) Spark 1.3). David Balsa
 authorized this work and did not personally check the mathematics.
 Not peer reviewed.
+
+## Reviewer note (2026-12-27)
+Convention clarified after review (VERIFIED, 2026-12-27): the bound
+N(3) >= 130 above is for the distinct-subset-sums convention stated in
+the claim. Under the Formal Conjectures wording, where the seven sums
+are not required to be distinct, this witness graph does NOT work: for
+a,b,c = 1,21,22 the subset-sum set {1,21,22,23,43,44} is independent in
+it (checked directly against witness_n129.json). The reviewer reports
+a different graph on 129 vertices avoiding those too, so N(3) >= 130
+would hold either way; that graph is the reviewer's and is not included
+or claimed here.
